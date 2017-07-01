@@ -9,7 +9,7 @@ xxkcd.xkcd
 
 <code><sub><sup>xxkcd.</sup></sub>**xkcd**(_comic=None, keep_alive=False_)</code>:
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Return a `xkcd` object that acts as a wrapper around the xkcd API.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Return a `xkcd` object that acts as a wrapper around the xkcd API. If `keep_alive` is true, caches for responses from the xkcd API will not be deleted until `xkcd.delete()` is called on that instance.
 
 <code>xkcd.**json**</code>
 
@@ -48,6 +48,8 @@ xxkcd.xkcd
 _classmethod_ <code>xkcd.**latest**()</code>
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Return the number of the latest comic.
+
+> Note: This is still affected by the cache. To purge the cache for the latest comic, run `xkcd().delete()`.
 
 _classmethod_ <code>xkcd.**random**()</code>
 
