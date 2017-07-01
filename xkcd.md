@@ -39,11 +39,11 @@ xxkcd.xkcd
 
 ##### <code>xkcd.**read_image**()</code>
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Read from `xkcd.img` and return the binary data.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Read from [`xkcd.img`](#xkcdsome_key) and return the binary data.
 
 ##### <code>xkcd.**data**()</code>
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Construct a [`datetime.date`](https://docs.python.org/3/library/datetime.html#available-types) from `self.day`, `self.month` and `self.year`.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Construct a [`datetime.date`](https://docs.python.org/3/library/datetime.html#available-types) from [`self.day`](#xkcdsome_key), [`self.month`](#xkcdsome_key) and [`self.year`](#xkcdsome_key).
 
 ##### _classmethod_ <code>xkcd.**latest**()</code>
 
