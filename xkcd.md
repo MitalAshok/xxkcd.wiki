@@ -7,11 +7,11 @@ import xxkcd
 xxkcd.xkcd
 ```
 
-<code><sub><sup>xxkcd.</sup></sub>**xkcd**(_comic=None, keep_alive=False_)</code>:
+##### <code><sub><sup>xxkcd.</sup></sub>**xkcd**(_comic=None, keep_alive=False_)</code>:
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Return a `xkcd` object that acts as a wrapper around the xkcd API. If `keep_alive` is true, caches for responses from the xkcd API will not be deleted until `xkcd.delete()` is called on that instance.
 
-<code>xkcd.**json**</code>
+#### <code>xkcd.**json**</code>
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Return a dictionary of the JSON returned from the API with errors corrected.
 
@@ -33,29 +33,29 @@ xxkcd.xkcd
 }
 ```
 
-<code>xkcd.**some_key**</code>
+##### <code>xkcd.**some_key**</code>
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(For `month`, `num`, `link`, `year`, `news`, `safe_title`, `transcript`, `alt`, `img`, `title`, `day`) return `self.json['some_key']`
 
-<code>xkcd.**read_image**()</code>
+##### <code>xkcd.**read_image**()</code>
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Read from `xkcd.img` and return the binary data.
 
-<code>xkcd.**data**()</code>
+##### <code>xkcd.**data**()</code>
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Construct a [`datetime.date`](https://docs.python.org/3/library/datetime.html#available-types) from `self.day`, `self.month` and `self.year`.
 
-_classmethod_ <code>xkcd.**latest**()</code>
+##### _classmethod_ <code>xkcd.**latest**()</code>
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Return the number of the latest comic.
 
-> Note: This is still affected by the cache. To purge the cache for the latest comic, run `xkcd().delete()`.
+> Note: This is still affected by the cache. To purge the cache for the latest comic, run [`xkcd().delete()`](#xkcddelete).
 
-_classmethod_ <code>xkcd.**random**()</code>
+##### _classmethod_ <code>xkcd.**random**()</code>
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Return a `xkcd` object for a random comic.
 
-<code>xkcd.**delete**()</code>
+##### <code>xkcd.**delete**()</code>
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Deletes all the cache so that the xkcd API will be queried again.
 
