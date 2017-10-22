@@ -33,10 +33,6 @@ xxkcd.xkcd
 }
 ```
 
-<code>xkcd.**some_key**</code>
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(For `month`, `num`, `link`, `year`, `news`, `safe_title`, `transcript`, `alt`, `img`, `title`, `day`) return `self.json['some_key']`
-
 <code>xkcd.**read_image**()</code>
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Read from `xkcd.img` and return the binary data.
@@ -49,19 +45,21 @@ xxkcd.xkcd
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Construct a [`datetime.date`](https://docs.python.org/3/library/datetime.html#available-types) from `self.day`, `self.month` and `self.year`.
 
-_classmethod_ <code>xkcd.**latest**()</code>
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Return the number of the latest comic.
-
-> Note: This is still affected by the cache. To purge the cache for the latest comic, run `xkcd().delete()`.
-
-_classmethod_ <code>xkcd.**random**()</code>
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Return a `xkcd` object for a random comic.
-
 <code>xkcd.**delete**()</code>
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Deletes all the cache so that the xkcd API will be queried again.
+
+<code>xkcd.**back**()</code>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Returns the previous comic. For example, `xkcd(3).back() == xkcd(2)`. Raises `StopIteration` for `xkcd(1)`.
+
+<code>xkcd.**next**()</code>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Returns the next comic. For example, `xkcd(5).next() == xkcd(6)`. Raises `StopIteration` for the latest comic.
+
+<code>xkcd.**some_key**</code>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(For `month`, `num`, `link`, `year`, `news`, `safe_title`, `transcript`, `alt`, `img`, `title`, `day`) return `self.json['some_key']`. E.g.: `xkcd(5).num == 5`, `xkcd(10).year == 2006`
 
 <code>xkcd.**explain_xkcd**</code>
 
@@ -74,3 +72,37 @@ _classmethod_ <code>xkcd.**random**()</code>
 <code>xkcd.**mobile_url**</code>
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The link to the comic at the [mobile xkcd website](https://m.xkcd.com) for this comic.
+
+<code>xkcd.**image_filename**</code>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Suggested name for the image file. Taken from the url of the image file. `None` if there is no image.
+
+<code>xkcd.**image_name**</code>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The extensionless name of the image file.
+
+<code>xkcd.**image_ext**</code>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The file extension for the image.
+
+<code>xkcd.**image_mime**</code>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The mime type of the file discerned from the extension. `'application/octet-stream'` if unknown, `None` if there is no image. Currently, there are no comics that will give the mime type of `'application/octet-stream'`.
+
+_classmethod_ <code>xkcd.**latest**()</code>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Return the number of the latest comic.
+
+> Note: This is still affected by the cache. To purge the cache for the latest comic, run `xkcd().delete()`.
+
+_classmethod_ <code>xkcd.**random**()</code>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Return a `xkcd` object for a random comic.
+
+_classmethod_ <code>xkcd.**range**(_from\__=1, _to_=None, _step_=1)</code>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Return a range object. `to` defaults to the latest comic, making it a range over all the comics.
+
+_classmethod_ <code>xkcd.**antigravity**()</code>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;???
